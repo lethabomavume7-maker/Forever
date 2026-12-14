@@ -1,0 +1,83 @@
+@page "/"
+
+<PageTitle>FOREVER | For my nha pequena</PageTitle>
+
+<div class="background">
+    <div class="petals" aria-hidden="true">
+        @for (int i = 0; i < 24; i++)
+        {
+            <span class="petal" style="@($"--i:{i}")">♥</span>
+        }
+    </div>
+
+    <main class="content">
+        @if (!abriu)
+        {
+            <p class="subtitle">A LITTLE SURPRISE FOR YOU</p>
+            <h1>FOREVER</h1>
+            <p class="dedication">For my nha pequena ♡</p>
+
+            <div class="bouquet" aria-label="Um buquê de rosas">
+                <span>🌹</span><span>🌹</span><span>🌹</span>
+                <span>🌹</span><span>🌹</span>
+            </div>
+
+            <p class="description">
+                I have something special for you...
+            </p>
+
+            <button class="love-button" @onclick="AbrirCarta">
+                Open your surprise ♡
+            </button>
+        }
+        else
+        {
+            <section class="letter">
+                <p class="subtitle">A MESSAGE FROM MY HEART</p>
+                <div class="big-rose">🌹</div>
+                <h2>Minha pequena...</h2>
+
+                <div class="letter-body">
+                    <p>
+                        Quero que nunca te esqueças do quanto és especial para mim.
+                        Não quero que as dúvidas te façam questionar aquilo que sinto,
+                        nem que as inseguranças te façam esquecer o lugar que tens na minha vida.
+                    </p>
+                    <p>
+                        Não prometo que todos os dias serão perfeitos, mas quero que
+                        saibas que o meu carinho por ti não depende de um dia perfeito.
+                    </p>
+                    <p>
+                        Quero estar presente, cuidar de nós, aprender contigo e continuar
+                        a construir momentos que um dia vamos recordar com um sorriso.
+                    </p>
+                    <p>
+                        Se pudesse escolher novamente, voltaria a escolher-te.
+                    </p>
+                    <p>
+                        Porque, entre tantas pessoas, és tu quem quero continuar a
+                        conhecer, amar e fazer feliz.
+                    </p>
+                </div>
+
+                <div class="signature">Lenox loves u ♡</div>
+                <p class="final-text">TIRA AS INCERTEZAS DA CABEÇA.</p>
+                <div class="final-rose">🌹</div>
+
+                <button class="back-button" @onclick="Voltar">
+                    Ler novamente ♡
+                </button>
+            </section>
+        }
+    </main>
+
+    <footer>MADE WITH LOVE BY LENOX ♡</footer>
+</div>
+
+@code {
+    private bool abriu;
+
+    private void AbrirCarta() => abriu = true;
+
+    private void Voltar() => abriu = false;
+}
